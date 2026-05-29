@@ -1,0 +1,10 @@
+.venv/
+.idea/
+.history/
+.ruff_cache/
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+!.env.example

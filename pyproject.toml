@@ -1,0 +1,98 @@
+#A .toml file stores settings, options, or project configuration in a structured, readable format.
+#we can only name this file as "pyproject.toml" as modern pip used this name to read the file
+#python -m pip install . -->(to install all dependencies at once)
+# (# is used as comment in .toml files)
+# A .toml file need to stay in project root for pip to work
+
+#used 'hatchling' to build the system and make my project as installable
+# pip install hatchling
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+#Intro of the Project along with Dependencies
+# Application flow graph:
+
+# User opens Streamlit app
+#     |
+#     v
+# User asks a question
+#     |
+#     v
+# Pydantic validates input
+#     |
+#     v
+# Pydantic Settings loads GOOGLE_API_KEY
+#     |
+#     v
+# Tenacity calls Gemini with retry
+#     |
+#     v
+# Google GenAI returns answer
+#     |
+#     v
+# Opik logs the trace
+#     |
+#     v
+# Streamlit displays answer
+
+[project]
+name = "chandra-build-agentic-ai"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    {name = "Chandra_Nimmagadda", email = ""},
+]
+requires-python = ">=3.12"
+dependencies = [
+
+    "click>=8.4.1",
+    # click creates terminal commands like:
+    # python main.py run
+    # python main.py chat --model gemini
+    # python main.py upload file.pdf
+
+    "fastmcp>=3.3.1",
+    #MCP that connects to AI agents and expose out function in code
+
+    "google-genai>=2.6.0",
+    #google gemini API for connection
+
+    "opik>=2.0.48",
+    #for tracing, evaluating logs of LLMs
+
+    "pillow>=12.2.0",
+    #working with images in python, crop and edit
+
+    "pydantic>=2.13.4",
+    #Pydantic-Python data validation, 
+    #This makes sure the AI response has the right structure.
+    #Very important for AI apps because LLM output can be messy.
+    #used inplace of massive error handlers
+
+    "pydantic-settings>=2.14.1",
+    #used for storing API keys, AI Model names, Database URLs, Debug mode, Server ports
+    
+    "pyyaml>=6.0.3",
+    #lets read the yaml language and converts YAML → Python dictionary.
+
+    "streamlit>=1.57.0",
+    #Streamlit helps you build a simple web UI using only Python.
+    #No need to write React, HTML, CSS, or JavaScript.
+    #used for simple reports and Chat Apps
+    #streamlit run app.py
+
+    "tenacity>=9.1.4",
+    #used to make retry-API-Calls
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.2",
+]
+
+#here iif we run (pip install .) it will create a .wheel of our project
+#but we need to create src/research and src/writing as we mentioned it here
+[tool.hatch.build.targets.wheel]
+packages = ["chandra_build_agentic_ai"]
